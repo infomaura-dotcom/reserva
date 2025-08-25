@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sistema de Reservas da Sala de Informática</title>
+  <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body>
+  <header class="container">
+    <h1>Sistema de Reservas da Sala de Informática</h1>
+    <p class="subtitle">Gerencie as reservas de forma simples e eficiente</p>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <h2>Nova Reserva</h2>
+      <p class="muted">Preencha os dados para registrar uma nova reserva</p>
+
+      <form id="reservaForm" class="form">
+        <label>Nome do Professor
+          <input type="text" name="professor" required />
+        </label>
+
+        <label>Disciplina
+          <input type="text" name="disciplina" required />
+        </label>
+
+        <label>Série
+          <select name="serie" required>
+            <option value="" disabled selected>Selecione a série</option>
+            <option>6º ano</option>
+            <option>7º ano</option>
+            <option>8º ano</option>
+            <option>9º ano</option>
+            <option>1º ano EM</option>
+            <option>2º ano EM</option>
+            <option>3º ano EM</option>
+          </select>
+        </label>
+
+        <label>Data da Reserva
+          <input type="date" name="data" required />
+        </label>
+
+        <label>Turno
+          <select name="turno" required>
+            <option value="" disabled selected>Selecione o turno</option>
+            <option>Matutino</option>
+            <option>Vespertino</option>
+            <option>Noturno</option>
+          </select>
+        </label>
+
+        <fieldset class="fieldset">
+          <legend>Aulas</legend>
+          <div class="chipbar">
+            <button type="button" class="chip" data-action="select-all">Selecionar Todas</button>
+            <button type="button" class="chip" data-action="clear">Limpar Seleção</button>
+          </div>
+          <div class="checks">
+            <label><input type="checkbox" name="aulas" value="1ª aula"> 1ª aula</label>
+            <label><input type="checkbox" name="aulas" value="2ª aula"> 2ª aula</label>
+            <label><input type="checkbox" name="aulas" value="3ª aula"> 3ª aula</label>
+            <label><input type="checkbox" name="aulas" value="4ª aula"> 4ª aula</label>
+            <label><input type="checkbox" name="aulas" value="5ª aula"> 5ª aula</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Recurso</legend>
+          <div class="checks">
+            <label><input type="radio" name="recurso" value="Sala de Informática" required> Sala de Informática</label>
+            <label><input type="radio" name="recurso" value="Tablets"> Tablets</label>
+            <label><input type="radio" name="recurso" value="Celulares"> Celulares</label>
+          </div>
+        </fieldset>
+
+        <label>O que será feito
+          <textarea name="atividade" maxlength="500" rows="4" placeholder="0/500 caracteres"></textarea>
+        </label>
+
+        <div class="actions">
+          <button type="submit">Registrar Reserva</button>
+          <button type="button" id="consultarBtn" class="secondary">Consultar Reservas</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Reservas Registradas</h2>
+      <div class="toolbar">
+        <button type="button" id="excluirAntigas" class="secondary">Excluir Antigas</button>
+        <button type="button" id="imprimirPDF" class="secondary">Imprimir Relatório (PDF)</button>
+      </div>
+      <div id="status" class="muted">Carregando reservas...</div>
+
+      <div id="emptyState" class="empty">
+        <h3>Nenhuma reserva encontrada</h3>
+        <p>Registre sua primeira reserva usando o formulário acima</p>
+      </div>
+
+      <div class="table-wrapper" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th>Professor</th>
+              <th>Disciplina</th>
+              <th>Série</th>
+              <th>Data</th>
+              <th>Aulas</th>
+              <th>Turno</th>
+              <th>Recurso</th>
+              <th>Atividade</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>© 2024 Sistema de Reservas da Sala de Informática. Todos os direitos reservados.</small>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
